@@ -133,6 +133,8 @@ class Settings(BaseSettings):
             raise ValueError("JWT_SECRET_KEY must be a strong secret of at least 32 characters in production.")
         if not self.cors_origins:
             raise ValueError("At least one explicit frontend origin must be configured in production.")
+        if not self.gemini_api_key.strip() or self.gemini_api_key.strip().startswith("replace-with-"):
+            raise ValueError("GEMINI_API_KEY must be configured in production.")
 
     @property
     def effective_cookie_secure(self) -> bool:

@@ -24,7 +24,7 @@ All `4xx` and `5xx` errors return a uniform JSON envelope:
     "message": "Human-readable explanation of what went wrong.",
     "request_id": "req_01J...",
     "details": [
-      { "field": "file", "issue": "Only .pdf and .docx files up to 5 MB are supported." }
+      { "field": "file", "issue": "Only .pdf and .docx files up to 8 MB are supported." }
     ]
   }
 }
@@ -106,7 +106,7 @@ Rate-limited endpoints include:
 #### `POST /api/v1/auth/register` -> `201 Created`
 - **Request:** `{ "email": "student@example.edu", "password": "StrongPassword123!", "full_name": "Aarav Sharma" }`
 - **Validation:** Valid email, password $\ge 8$ chars (max 128), `full_name` 2..120 chars.
-- **Response:** `{ "user": { "id": "uuid", "email": "...", "full_name": "..." }, "tokens": { "access_token": "...", "refresh_token": "...", "token_type": "bearer", "expires_in": 1800 } }`
+- **Response:** `{ "user": { "id": "uuid", "email": "...", "full_name": "..." }, "tokens": { "access_token": "...", "refresh_token": "...", "token_type": "bearer", "expires_in": 900 } }`
 
 #### `POST /api/v1/auth/login` -> `200 OK`
 - **Request:** `{ "email": "student@example.edu", "password": "StrongPassword123!" }`
@@ -114,7 +114,7 @@ Rate-limited endpoints include:
 
 #### `POST /api/v1/auth/refresh` -> `200 OK`
 - **Request:** `{ "refresh_token": "..." }`
-- **Response:** New rotated `{ "access_token": "...", "refresh_token": "...", "token_type": "bearer", "expires_in": 1800 }`.
+- **Response:** New rotated `{ "access_token": "...", "refresh_token": "...", "token_type": "bearer", "expires_in": 900 }`.
 
 #### `POST /api/v1/auth/logout` -> `204 No Content`
 - **Request:** `{ "refresh_token": "..." }`
@@ -142,7 +142,7 @@ Rate-limited endpoints include:
 #### `POST /api/v1/resumes/analyze` -> `201 Created`
 - **Content-Type:** `multipart/form-data`
 - **Form Fields:**
-  - `file`: Required binary file (`.pdf` or `.docx`, max `5242880` bytes / 5 MB).
+  - `file`: Required binary file (`.pdf` or `.docx`, max `8388608` bytes / 8 MB).
   - `rubric_mode`: Optional string (`auto` | `fresher_v1` | `standard_v1`, default `auto`).
 - **Response (`201 Created`):**
   ```json
@@ -189,7 +189,7 @@ Rate-limited endpoints include:
   }
   ```
 - **Failure Behavior:**
-  - Invalid extension / magic bytes / size > 5 MB -> `400` or `413` (`UNSUPPORTED_FILE_TYPE` / `FILE_TOO_LARGE`).
+  - Invalid extension / magic bytes / size > 8 MB -> `400` or `413` (`UNSUPPORTED_FILE_TYPE` / `FILE_TOO_LARGE`).
   - Image-only scanned PDF with zero extractable text -> `422 Unprocessable Entity` (`EMPTY_OR_SCANNED_DOCUMENT`).
   - Gemini failure / timeout / invalid structured output -> `502 Bad Gateway` or `503 Service Unavailable` (`AI_EXTRACTION_FAILED`), never fabricated data.
 

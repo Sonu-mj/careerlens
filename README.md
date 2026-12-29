@@ -64,7 +64,7 @@ cp .env.example .env
 #   DATABASE_URL="postgresql+psycopg://<user>@127.0.0.1:5432/careerlens"
 #   JWT_SECRET_KEY="<32+ char random secret>"
 #   GEMINI_API_KEY="<your-gemini-api-key>"
-#   GEMINI_MODEL="gemini-3.5-flash-lite"
+#   GEMINI_MODEL="gemini-2.5-flash"
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
